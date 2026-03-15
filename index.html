@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tetris</title>
+    <meta name="description" content="Klasična igra Tetris z modernim dizajnom">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="side-panel left-panel">
+            <div class="panel-box hold-box">
+                <h3>ZADRŽI</h3>
+                <canvas id="holdCanvas" width="100" height="100"></canvas>
+            </div>
+            <div class="panel-box stats-box">
+                <div class="stat">
+                    <span class="stat-label">TOČKE</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">NIVO</span>
+                    <span class="stat-value" id="level">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">VRSTICE</span>
+                    <span class="stat-value" id="lines">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="board-wrapper">
+            <canvas id="gameCanvas" width="300" height="600"></canvas>
+            <div class="overlay" id="overlay">
+                <div class="overlay-content">
+                    <h1 id="overlayTitle">TETRIS</h1>
+                    <p id="overlayText">Pritisni ENTER ali tapni za začetek</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="side-panel right-panel">
+            <div class="panel-box next-box">
+                <h3>NASLEDNJI</h3>
+                <div id="nextPieces">
+                    <canvas id="nextCanvas0" width="100" height="100"></canvas>
+                    <canvas id="nextCanvas1" width="100" height="100"></canvas>
+                    <canvas id="nextCanvas2" width="100" height="100"></canvas>
+                </div>
+            </div>
+            <div class="panel-box controls-box">
+                <h3>KONTROLE</h3>
+                <div class="control-row"><kbd>←</kbd><kbd>→</kbd> Premik</div>
+                <div class="control-row"><kbd>↑</kbd> Rotacija</div>
+                <div class="control-row"><kbd>↓</kbd> Hitrejše</div>
+                <div class="control-row"><kbd>Space</kbd> Spust</div>
+                <div class="control-row"><kbd>C</kbd> Zadrži</div>
+                <div class="control-row"><kbd>P</kbd> Pavza</div>
+                <div class="control-row"><kbd>R</kbd> Reset (pavza)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div class="mobile-controls" id="mobileControls">
+        <div class="mobile-row mobile-row-top">
+            <button class="mobile-btn" id="btnHold" aria-label="Hold">⏏</button>
+            <button class="mobile-btn btn-rotate" id="btnRotate" aria-label="Rotate">↻</button>
+            <button class="mobile-btn" id="btnPause" aria-label="Pause">⏸</button>
+        </div>
+        <div class="mobile-row mobile-row-bottom">
+            <button class="mobile-btn btn-dir" id="btnLeft" aria-label="Left">◀</button>
+            <button class="mobile-btn btn-dir btn-down" id="btnDown" aria-label="Down">▼</button>
+            <button class="mobile-btn btn-dir" id="btnRight" aria-label="Right">▶</button>
+            <button class="mobile-btn btn-drop" id="btnDrop" aria-label="Hard Drop">⤓</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
